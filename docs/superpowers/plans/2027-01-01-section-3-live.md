@@ -30,7 +30,7 @@
 - [x] **14. Recovery.** Reconnect with waits, catch up after falling behind. Tests: focus 2, 3 and 5.
 - [x] **15. Low latency.** Measured delay, configurable distance. Test: a longer distance gives a longer delay.
 - [x] **16. Check.** All tests and every live screen in the Simulator. The live tests also passed on the iPhone, before the last change to lesson 15.
-- [ ] **17. Run everything on the iPhone again.** The last run stopped when the phone locked itself. The tests now keep the screen awake.
+- [x] **17. Run everything on the iPhone.** All tests passed one at a time, in 78 seconds. An earlier run failed because the phone locked itself, so the tests now keep the screen awake.
 
 ## Found while building
 - While a live stream loads, AVPlayer reports position 0, which looks like being as far behind as possible.
