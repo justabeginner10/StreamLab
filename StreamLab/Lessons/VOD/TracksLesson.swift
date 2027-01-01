@@ -6,7 +6,7 @@ struct TracksLesson: View {
     @State private var tracks = TrackSelector()
 
     var body: some View {
-        LessonScreen(lesson: .tracks) {
+        LessonScreen(lesson: .tracks, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

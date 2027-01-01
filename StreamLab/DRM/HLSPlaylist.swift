@@ -35,6 +35,59 @@ struct HLSPlaylist {
         return lines.filter { !$0.hasPrefix("#") }.compactMap { URL(string: $0, relativeTo: url)?.absoluteURL }
     }
 
+    struct Segment: Equatable, Sendable {
+        let number: UInt64
+        /// Seconds from the start of the first segment in the playlist.
+        let start: Double
+        let duration: Double
+        /// When it was broadcast, if the playlist says so.
+        let date: Date?
+    }
+
+    /// Every segment with its place in time.
+    var timeline: [Segment] {
+        var result: [Segment] = []
+        var number = firstSequenceNumber
+        var start = 0.0
+        var duration: Double?
+        var date: Date?
+        for line in lines {
+            if line.hasPrefix("#EXTINF:") {
+                duration = Double(line.dropFirst("#EXTINF:".count).prefix { $0 != "," })
+            } else if line.hasPrefix("#EXT-X-PROGRAM-DATE-TIME:") {
+                date = Self.date(from: String(line.dropFirst("#EXT-X-PROGRAM-DATE-TIME:".count)))
+            } else if !line.hasPrefix("#"), let length = duration {
+                result.append(Segment(number: number, start: start, duration: length, date: date))
+                number += 1
+                start += length
+                // Only some segments carry a date. The rest follow on from it.
+                date = date?.addingTimeInterval(length)
+                duration = nil
+            }
+        }
+        return result
+    }
+
+    /// The longest a segment may be.
+    var targetDuration: Double? { value(of: "#EXT-X-TARGETDURATION:").flatMap { Double($0) } }
+
+    /// The length of a part, in Low-Latency HLS only.
+    var partDuration: Double? {
+        value(of: "#EXT-X-PART-INF:").flatMap { Self.attributes(in: $0)["PART-TARGET"] }.flatMap { Double($0) }
+    }
+
+    /// Fragmented MP4 segments need a separate header. MPEG-TS ones don't.
+    var usesFragmentedMP4: Bool { lines.contains { $0.hasPrefix("#EXT-X-MAP:") } }
+
+    private func value(of tag: String) -> String? {
+        lines.first { $0.hasPrefix(tag) }.map { String($0.dropFirst(tag.count)) }
+    }
+
+    private static func date(from text: String) -> Date? {
+        (try? Date(text, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true)))
+            ?? (try? Date(text, strategy: .iso8601))
+    }
+
     /// The number of the first segment.
     var firstSequenceNumber: UInt64 {
         lines.first { $0.hasPrefix("#EXT-X-MEDIA-SEQUENCE:") }

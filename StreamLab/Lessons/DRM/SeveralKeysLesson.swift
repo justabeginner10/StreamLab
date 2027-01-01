@@ -8,7 +8,7 @@ struct SeveralKeysLesson: View {
     private let streams: [ProtectedStream] = [.fairPlayThreeKeys, .hevcOneKey, .hevcThreeKeys]
 
     var body: some View {
-        LessonScreen(lesson: .severalKeys) {
+        LessonScreen(lesson: .severalKeys, inspecting: player.engine.player, extraLog: player.keys?.steps.map(\.logEntry) ?? []) {
             ProtectedPlayerView(player: player)
         } controls: {
             SimulatorNotice()

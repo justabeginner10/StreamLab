@@ -6,7 +6,7 @@ struct RecoveryLesson: View {
 
     var body: some View {
         @Bindable var live = live
-        LessonScreen(lesson: .recovery) {
+        LessonScreen(lesson: .recovery, inspecting: live.engine.player, extraLog: live.events.map(\.logEntry)) {
             LivePlayerView(live: live)
         } controls: {
             LiveControls(live: live)

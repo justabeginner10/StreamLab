@@ -1,6 +1,6 @@
 # StreamLab
 
-One iOS app for learning how video works, in 15 small lessons. Each lesson is a screen you can run, with short notes and an exercise.
+One iOS app for learning how video works, in 16 small lessons. Each lesson is a screen you can run, with short notes and an exercise.
 
 | VOD | DRM | Live |
 |---|---|---|
@@ -10,6 +10,13 @@ One iOS app for learning how video works, in 15 small lessons. Each lesson is a 
 | 4. Audio and subtitles | 10. When there's no key | 15. Low latency |
 | 5. Leave the app (background, Picture in Picture) | 11. Protected and offline | |
 | 6. Watch offline | | |
+
+Lesson 16 plays any of the streams and compares them. It uses the **Stream Inspector**, which every lesson can open with the chart button:
+
+- **Health:** time to first picture, stalls, dropped frames, network headroom and a rating with reasons.
+- **Charts:** speed against need, buffer, picture quality, segment downloads and live delay.
+- **Log:** which segment is on screen, quality switches, downloads, DRM steps and errors. You can filter and share it.
+- **Stream:** quality levels, codecs, encryption, segment length, server and HTTP version.
 
 SwiftUI around AVFoundation, Swift 6, no third-party code.
 
@@ -30,6 +37,7 @@ Lessons 8 to 11 need a real device, because FairPlay doesn't work in the Simulat
 - `StreamLab/Player/PlayerEngine.swift`: the player that almost every lesson uses.
 - `StreamLab/DRM/FairPlayKeyLoader.swift`: the FairPlay key exchange in four steps.
 - `StreamLab/Live/LivePlayer.swift`: the live window, Go Live and recovery.
+- `StreamLab/Inspector/StreamRecorder.swift`: where all the numbers come from.
 
 ## Tests
 

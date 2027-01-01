@@ -9,6 +9,7 @@ struct HomeView: View {
                 LessonSection(title: "1. VOD", lessons: Lesson.vod)
                 LessonSection(title: "2. DRM", lessons: Lesson.drm)
                 LessonSection(title: "3. Live", lessons: Lesson.live)
+                LessonSection(title: "4. Inspect", lessons: Lesson.inspect)
             }
             .navigationTitle("StreamLab")
             .navigationDestination(for: Lesson.self) { LessonDestination(lesson: $0) }
@@ -71,6 +72,7 @@ private struct LessonDestination: View {
         case .rewind: RewindLesson()
         case .recovery: RecoveryLesson()
         case .lowLatency: LowLatencyLesson()
+        case .inspector: StreamInspectorLesson()
         }
     }
 }

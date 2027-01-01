@@ -6,7 +6,7 @@ struct RewindLesson: View {
     @State private var stream = VideoStream.dwNews
 
     var body: some View {
-        LessonScreen(lesson: .rewind) {
+        LessonScreen(lesson: .rewind, inspecting: live.engine.player, extraLog: live.events.map(\.logEntry)) {
             LivePlayerView(live: live)
         } controls: {
             LiveControls(live: live)

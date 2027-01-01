@@ -35,6 +35,14 @@ final class ProtectedPlayer {
         }
     }
 
+    /// Lesson 16 switches between protected and plain streams.
+    func playUnprotected(_ url: URL) {
+        keys = nil
+        engine.load(url)
+        engine.play()
+        reload = { [weak self] in self?.engine.retry() }
+    }
+
     /// The engine's own retry knows nothing about keys, so DRM needs this one.
     func retry() {
         reload?()

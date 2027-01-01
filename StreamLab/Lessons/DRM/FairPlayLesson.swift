@@ -5,7 +5,7 @@ struct FairPlayLesson: View {
     @State private var player = ProtectedPlayer()
 
     var body: some View {
-        LessonScreen(lesson: .fairPlay) {
+        LessonScreen(lesson: .fairPlay, inspecting: player.engine.player, extraLog: player.keys?.steps.map(\.logEntry) ?? []) {
             ProtectedPlayerView(player: player)
         } controls: {
             SimulatorNotice()

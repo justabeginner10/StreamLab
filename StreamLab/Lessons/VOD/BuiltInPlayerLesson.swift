@@ -6,7 +6,7 @@ struct BuiltInPlayerLesson: View {
     @State private var player = AVPlayer(url: VideoStream.bigBuckBunny.url)
 
     var body: some View {
-        LessonScreen(lesson: .builtInPlayer) {
+        LessonScreen(lesson: .builtInPlayer, inspecting: player) {
             VideoPlayer(player: player)
         } controls: {
             ValueRow(title: VideoStream.bigBuckBunny.title, value: VideoStream.bigBuckBunny.owner)

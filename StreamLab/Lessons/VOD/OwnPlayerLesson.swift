@@ -6,7 +6,7 @@ struct OwnPlayerLesson: View {
     @State private var stream = VideoStream.bigBuckBunny
 
     var body: some View {
-        LessonScreen(lesson: .ownPlayer) {
+        LessonScreen(lesson: .ownPlayer, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

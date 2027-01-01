@@ -6,7 +6,7 @@ struct KeyFailuresLesson: View {
     @State private var problem = KeyProblem.wrongToken
 
     var body: some View {
-        LessonScreen(lesson: .keyFailures) {
+        LessonScreen(lesson: .keyFailures, inspecting: player.engine.player, extraLog: player.keys?.steps.map(\.logEntry) ?? []) {
             ProtectedPlayerView(player: player)
         } controls: {
             SimulatorNotice()

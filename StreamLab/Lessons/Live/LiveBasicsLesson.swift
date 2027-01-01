@@ -7,7 +7,7 @@ struct LiveBasicsLesson: View {
     @State private var stream = VideoStream.unifiedLive
 
     var body: some View {
-        LessonScreen(lesson: .liveBasics) {
+        LessonScreen(lesson: .liveBasics, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

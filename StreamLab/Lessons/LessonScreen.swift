@@ -1,8 +1,13 @@
+import AVFoundation
 import SwiftUI
 
 /// The shared layout: a player on top, the lesson's own controls, then notes.
 struct LessonScreen<Player: View, Controls: View>: View {
     let lesson: Lesson
+    /// The stream inspector listens to this player. Lesson 16 has its own.
+    let inspecting: AVPlayer?
+    /// Steps that only the lesson knows, such as the DRM key exchange.
+    var extraLog: [LogEntry] = []
     @ViewBuilder let player: Player
     @ViewBuilder let controls: Controls
 
@@ -23,6 +28,28 @@ struct LessonScreen<Player: View, Controls: View>: View {
         }
         .navigationTitle(lesson.title)
         .navigationBarTitleDisplayMode(.inline)
+        .modifier(InspectorButton(player: inspecting, extraLog: extraLog))
+    }
+}
+
+/// Records from the moment the lesson opens, so the numbers include the start.
+private struct InspectorButton: ViewModifier {
+    let player: AVPlayer?
+    let extraLog: [LogEntry]
+    @State private var recorder = StreamRecorder()
+    @State private var isShown = false
+
+    func body(content: Content) -> some View {
+        content
+            .task { if let player { await recorder.run(player) } }
+            .toolbar {
+                if player != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Stream Inspector", systemImage: "chart.xyaxis.line") { isShown.toggle() }
+                    }
+                }
+            }
+            .sheet(isPresented: $isShown) { InspectorSheet(recorder: recorder, extraLog: extraLog) }
     }
 }
 

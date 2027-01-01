@@ -8,7 +8,7 @@ struct BackgroundLesson: View {
     @State private var sessionError: String?
 
     var body: some View {
-        LessonScreen(lesson: .background) {
+        LessonScreen(lesson: .background, inspecting: engine.player) {
             EnginePlayer(engine: engine, onLayerCreated: pip.attach)
         } controls: {
             TransportControls(engine: engine)

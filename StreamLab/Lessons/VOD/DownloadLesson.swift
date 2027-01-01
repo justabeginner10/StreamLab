@@ -8,7 +8,7 @@ struct DownloadLesson: View {
     private let stream = VideoStream.bigBuckBunny
 
     var body: some View {
-        LessonScreen(lesson: .download) {
+        LessonScreen(lesson: .download, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

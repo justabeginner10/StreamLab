@@ -7,7 +7,7 @@ struct SimpleEncryptionLesson: View {
     private let stream = VideoStream.oceansAES
 
     var body: some View {
-        LessonScreen(lesson: .simpleEncryption) {
+        LessonScreen(lesson: .simpleEncryption, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

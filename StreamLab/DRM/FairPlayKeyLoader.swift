@@ -5,6 +5,7 @@ import Observation
 struct KeyStep: Identifiable, Equatable, Sendable {
     enum Kind: Sendable { case asked, working, done, failed }
     let id: Int
+    let date: Date
     let kind: Kind
     let title: String
     let detail: String
@@ -167,7 +168,7 @@ final class FairPlayKeyLoader: NSObject {
     }
 
     private func log(_ kind: KeyStep.Kind, _ title: String, _ detail: String) {
-        steps.append(KeyStep(id: steps.count, kind: kind, title: title, detail: detail))
+        steps.append(KeyStep(id: steps.count, date: .now, kind: kind, title: title, detail: detail))
     }
 
     /// Enough of the long key name to tell keys apart.

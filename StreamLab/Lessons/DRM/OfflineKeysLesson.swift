@@ -8,7 +8,7 @@ struct OfflineKeysLesson: View {
     private let stream = ProtectedStream.fairPlayOneKey
 
     var body: some View {
-        LessonScreen(lesson: .offlineKeys) {
+        LessonScreen(lesson: .offlineKeys, inspecting: player.engine.player, extraLog: player.keys?.steps.map(\.logEntry) ?? []) {
             ProtectedPlayerView(player: player)
         } controls: {
             SimulatorNotice()

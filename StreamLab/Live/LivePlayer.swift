@@ -54,7 +54,8 @@ final class LivePlayer {
     @ObservationIgnored private var bufferingSince: ContinuousClock.Instant?
     @ObservationIgnored private var shouldTryNow = false
     @ObservationIgnored private var needsDistanceUpdate = false
-    @ObservationIgnored private var shouldGoLive = false
+    /// How many more times to check that we reached the new distance.
+    @ObservationIgnored private var settlingChecks = 0
 
     // MARK: Running
 
@@ -88,7 +89,7 @@ final class LivePlayer {
         hasStarted = false
         bufferingSince = nil
         needsDistanceUpdate = distance != nil
-        shouldGoLive = false
+        settlingChecks = 0
         engine.load(isConnectionCut ? VideoStream.missing.url : stream.url)
         if !isPausedByViewer { engine.play() }
     }
@@ -112,12 +113,12 @@ final class LivePlayer {
             broadcastDate = date
             delay = Date.now.timeIntervalSince(date)
         }
-        if shouldGoLive {
-            shouldGoLive = false
-            goLive()
-        }
         applyDistanceIfNeeded(to: item)
         refreshPosition()
+        if settlingChecks > 0 {
+            settlingChecks -= 1
+            if !isAtLive { goLive() }
+        }
     }
 
     private func refreshPosition() {
@@ -137,6 +138,7 @@ final class LivePlayer {
         } else {
             isPausedByViewer = true
             wantsLive = false
+            settlingChecks = 0
             engine.pause()
         }
     }
@@ -144,6 +146,7 @@ final class LivePlayer {
     func seek(to time: Double, precise: Bool) {
         guard let window else { return }
         wantsLive = false
+        settlingChecks = 0
         engine.seek(to: min(max(time, window.lowerBound), window.upperBound), precise: precise)
         refreshPosition()
     }
@@ -194,9 +197,9 @@ final class LivePlayer {
         item.configuredTimeOffsetFromLive = CMTime(seconds: distance ?? recommendedDistance, preferredTimescale: 600)
         // With this on, AVPlayer keeps the distance by itself after a stall.
         item.automaticallyPreservesTimeOffsetFromLive = distance != nil
-        // AVPlayer now moves the end of the window to match. That takes a moment,
-        // so go to the new end the next time we look.
-        shouldGoLive = true
+        // AVPlayer now moves the end of the window to match. On a busy phone that
+        // can take a few seconds, so look several times.
+        settlingChecks = 8
     }
 
     // MARK: Reconnecting

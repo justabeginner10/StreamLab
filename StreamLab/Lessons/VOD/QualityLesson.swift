@@ -8,7 +8,7 @@ struct QualityLesson: View {
     @State private var cap: QualityLevel?
 
     var body: some View {
-        LessonScreen(lesson: .quality) {
+        LessonScreen(lesson: .quality, inspecting: engine.player) {
             EnginePlayer(engine: engine)
         } controls: {
             TransportControls(engine: engine)

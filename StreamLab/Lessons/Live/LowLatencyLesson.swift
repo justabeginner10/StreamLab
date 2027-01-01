@@ -8,7 +8,7 @@ struct LowLatencyLesson: View {
 
     var body: some View {
         @Bindable var live = live
-        LessonScreen(lesson: .lowLatency) {
+        LessonScreen(lesson: .lowLatency, inspecting: live.engine.player, extraLog: live.events.map(\.logEntry)) {
             LivePlayerView(live: live)
         } controls: {
             LiveControls(live: live)

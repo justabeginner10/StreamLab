@@ -4,10 +4,12 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
     case builtInPlayer = 1, ownPlayer, quality, tracks, background, download
     case simpleEncryption, fairPlay, severalKeys, keyFailures, offlineKeys
     case liveBasics, rewind, recovery, lowLatency
+    case inspector
 
     static let vod: [Lesson] = [.builtInPlayer, .ownPlayer, .quality, .tracks, .background, .download]
     static let drm: [Lesson] = [.simpleEncryption, .fairPlay, .severalKeys, .keyFailures, .offlineKeys]
     static let live: [Lesson] = [.liveBasics, .rewind, .recovery, .lowLatency]
+    static let inspect: [Lesson] = [.inspector]
 
     var id: Int { rawValue }
 
@@ -28,6 +30,7 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
         case .rewind: "Rewind and Go Live"
         case .recovery: "Stay on air"
         case .lowLatency: "Low latency"
+        case .inspector: "Inspect any stream"
         }
     }
 
@@ -48,6 +51,7 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
         case .rewind: "A seek bar for a moving window."
         case .recovery: "Fall behind, lose the connection, recover."
         case .lowLatency: "Measure the delay, then change it."
+        case .inspector: "Health, charts, logs and a comparison."
         }
     }
 
@@ -200,6 +204,16 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
             ],
             files: ["Live/LivePlayer.swift", "Lessons/Live/LowLatencyLesson.swift"],
             exercise: "Two friends watch the same match in different rooms and one hears the goal first. Use the delay to keep both phones at the same distance. Which settings would you share between them?"
+        )
+        case .inspector: LessonNotes(
+            ideas: [
+                "Quality of service (QoS) is how well playback works for the viewer. Streaming teams watch four numbers above all: time to first picture, stalls, picture quality and failures.",
+                "No single source knows everything. AVFoundation's metrics report each download, the access log has the totals, and the playlist tells us which segment is on screen.",
+                "Don't count every wait as a stall. Waiting after a seek or a pause is normal. Mixing them up makes a healthy stream look broken.",
+                "Subscribe to each metric type separately. In our tests, asking for all of them at once lost most of the events without any error.",
+            ],
+            files: ["Inspector/StreamRecorder.swift", "Inspector/Health.swift", "Inspector/SegmentPosition.swift", "Inspector/ChartsTab.swift"],
+            exercise: "Use Apple's Network Link Conditioner to slow your iPhone down to 3G, and watch the charts. Which number warns you first that a stall is coming?"
         )
         }
     }
