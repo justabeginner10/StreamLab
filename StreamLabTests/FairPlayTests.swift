@@ -51,8 +51,12 @@ struct FairPlayTests {
         #expect(try await wait { isPlaying(limited, past: 5) })
         #expect(limited.keys?.requestedKeys.contains { $0.hasPrefix(hd) } == false)
 
+        // Normally AVPlayer picks the level, and it may stay low for a while even on
+        // a fast network. The first level in this playlist is 1080p, so start there.
+        limited.engine.pause()
         let free = makePlayer()
         free.play(.fairPlayThreeKeys)
+        free.engine.item?.startsOnFirstEligibleVariant = true
         #expect(try await wait { free.keys?.acceptedKeys.contains { $0.hasPrefix(hd) } == true })
     }
 

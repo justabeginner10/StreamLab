@@ -27,10 +27,11 @@
 - [x] **19. Tabs.** Health, Charts, Log, Stream.
 - [x] **20. Everywhere.** A button in lessons 1 to 15; lesson 16 with a comparison.
 - [x] **21. Check in the Simulator.** All tests, and the inspector on VOD, live and low-latency streams.
-- [ ] **22. Check on the iPhone.** The inspector with FairPlay streams, and dropped frames, which only a real device reports well.
+- [x] **22. Check on the iPhone.** All tests passed, including a new one that records a FairPlay stream.
 
 ## Found while building
 - A playlist answered from the cache has no connection details, so the probe ignores the cache.
 - The first segment can be known before the first picture. It is logged only once it is really on screen.
 - Close to live, the current segment is newer than our copy of the playlist, so we count on from the last one.
 - Going back to the automatic distance in lesson 15 could stop about 10 seconds short of live. It now checks until it gets there.
+- AVPlayer may stay in SD for a while on a fast network, so the HD key test now starts at the first level in the playlist.

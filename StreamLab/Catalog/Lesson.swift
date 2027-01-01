@@ -139,7 +139,7 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
         case .severalKeys: LessonNotes(
             ideas: [
                 "Studios often want HD locked with a different key than SD. Then the server can give a phone with weaker protection only the SD key.",
-                "AVPlayer asks for a key only when it needs one. Limit the quality to 480p and the HD key is never requested.",
+                "AVPlayer asks for a key only when it needs one. Limit the quality to 480p and the HD key is never requested. Even without the limit, it may stay in SD for a while, and then you see two keys instead of three.",
                 "HEVC or H.264 makes no difference to your key code. Only the video inside the segments changes.",
             ],
             files: ["Lessons/DRM/SeveralKeysLesson.swift", "Catalog/ProtectedStream.swift"],

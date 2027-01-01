@@ -202,3 +202,40 @@ struct StreamRecorderTests {
         }
     }
 }
+
+/// The inspector with a protected stream. FairPlay needs a real device.
+@MainActor
+@Suite(.enabled(if: FairPlaySupport.isAvailable), .timeLimit(.minutes(1)))
+struct ProtectedStreamRecorderTests {
+    init() { keepScreenAwake() }
+
+    @Test func recordsAProtectedStream() async throws {
+        let player = ProtectedPlayer()
+        player.engine.player.isMuted = true
+        let recorder = StreamRecorder()
+        let recording = Task { await recorder.run(player.engine.player) }
+        defer { recording.cancel() }
+        player.play(.fairPlayOneKey)
+
+        let deadline = ContinuousClock.now + .seconds(30)
+        while ContinuousClock.now < deadline, recorder.health.watched < 5 || recorder.position == nil {
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        #expect(recorder.health.watched >= 5)
+        #expect(recorder.health.startup != nil)
+        #expect(recorder.position != nil)
+        #expect(!recorder.downloads.isEmpty)
+        #expect(recorder.facts.encryption?.hasPrefix("FairPlay") == true)
+        #expect(recorder.facts.videoFormat != nil)
+
+        // The lesson's own DRM steps end up in the same log, in order.
+        let steps = try #require(player.keys?.steps.map(\.logEntry))
+        let log = LogReport.merged(recorder.log, steps)
+        #expect(log.contains { $0.kind == .key && $0.title == "Key accepted" })
+        #expect(log.map(\.date) == log.map(\.date).sorted())
+        let text = LogReport(entries: log, health: recorder.health, facts: recorder.facts).text
+        #expect(!text.contains("eyJ"), "The shared log contains a token")
+        print("PHONE", recorder.facts.videoFormat ?? "-", recorder.facts.audioFormat ?? "-", "dropped", recorder.health.droppedFrames,
+              "startup", recorder.health.startup ?? -1, "errors", recorder.health.errors, HealthRating(recorder.health))
+    }
+}
