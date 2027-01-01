@@ -1,0 +1,42 @@
+name: StreamLab
+options:
+  bundleIdPrefix: coldcoder10
+  deploymentTarget:
+    iOS: "27.0"
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  StreamLab:
+    type: application
+    platform: iOS
+    sources: [StreamLab]
+    info:
+      path: StreamLab/Info.plist
+      properties:
+        CFBundleDisplayName: StreamLab
+        UILaunchScreen: {}
+        # Lesson 5: lets audio and Picture in Picture continue in the background.
+        UIBackgroundModes: [audio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: coldcoder10.StreamLab
+        TARGETED_DEVICE_FAMILY: "1,2"
+  StreamLabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [StreamLabTests]
+    dependencies: [{target: StreamLab}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: coldcoder10.StreamLabTests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  StreamLab:
+    build: {targets: {StreamLab: all, StreamLabTests: [test]}}
+    test: {targets: [StreamLabTests]}

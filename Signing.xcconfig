@@ -1,0 +1,4 @@
+// Your Apple team ID is personal, so it stays out of git. To run on a real iPhone,
+// create Local.xcconfig next to this file with one line:
+//   DEVELOPMENT_TEAM = YOURTEAMID
+#include? "Local.xcconfig"
