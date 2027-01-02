@@ -37,6 +37,25 @@ struct FairPlayTests {
         #expect(player.keys?.failure == nil)
     }
 
+    /// The button for the manifest and playlist, while a protected stream plays.
+    @Test(arguments: [ProtectedStream.fairPlayOneKey, .fairPlayThreeKeys, .hevcOneKey, .hevcThreeKeys])
+    func showsThePlaylistThatIsPlaying(stream: ProtectedStream) async throws {
+        let player = makePlayer()
+        player.play(stream)
+        #expect(try await wait { isPlaying(player) })
+        let reader = PlaylistReader()
+        var files: PlaylistReader.Files?
+        // AVPlayer can take a moment longer to report which level it plays.
+        for _ in 1...10 where files?.isPlayingLevel != true {
+            await reader.load(from: player.engine.player)
+            if case .loaded(let loaded) = reader.state { files = loaded }
+            try await Task.sleep(for: .milliseconds(500))
+        }
+        let result = try #require(files)
+        #expect(result.isPlayingLevel)
+        #expect(result.playlist.lines.contains { $0.text.contains("skd://") })
+    }
+
     @Test(arguments: [ProtectedStream.hevcOneKey, .hevcThreeKeys])
     func playsHEVC(stream: ProtectedStream) async throws {
         let player = makePlayer()
