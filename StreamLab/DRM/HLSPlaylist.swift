@@ -24,11 +24,28 @@ struct HLSPlaylist {
     }
 
     /// Playlists for the quality levels. Empty if this is already one of them.
-    var variants: [URL] {
-        zip(lines, lines.dropFirst())
-            .filter { $0.0.hasPrefix("#EXT-X-STREAM-INF") }
-            .compactMap { URL(string: $0.1, relativeTo: url)?.absoluteURL }
+    var variants: [URL] { levels.map(\.url) }
+
+    /// A quality level as the manifest describes it.
+    struct Level: Equatable, Sendable {
+        let url: URL
+        /// Bits per second at its busiest.
+        let bandwidth: Double?
+        /// For example "1280x720". Levels with only sound have none.
+        let resolution: String?
     }
+
+    var levels: [Level] {
+        let tag = "#EXT-X-STREAM-INF:"
+        return zip(lines, lines.dropFirst()).compactMap { line, address in
+            guard line.hasPrefix(tag), let url = URL(string: address, relativeTo: url)?.absoluteURL else { return nil }
+            let values = Self.attributes(in: String(line.dropFirst(tag.count)))
+            return Level(url: url, bandwidth: values["BANDWIDTH"].flatMap { Double($0) }, resolution: values["RESOLUTION"])
+        }
+    }
+
+    /// Every playlist starts with this line. An error page doesn't.
+    var isPlaylist: Bool { lines.first == "#EXTM3U" }
 
     var segments: [URL] {
         guard variants.isEmpty else { return [] }

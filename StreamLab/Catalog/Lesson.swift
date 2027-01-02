@@ -64,7 +64,7 @@ enum Lesson: Int, CaseIterable, Identifiable, Hashable {
                 "VideoPlayer gives you Apple's finished controls. It's the right choice when you don't need your own design.",
             ],
             files: ["Lessons/VOD/BuiltInPlayerLesson.swift", "Catalog/VideoStream.swift"],
-            exercise: "Open the Big Buck Bunny link in a text editor or with curl. Find the five quality levels, then open one of them and work out how long each segment is."
+            exercise: "Tap the page button at the top to read the manifest. Find the five quality levels, then switch to Playlist and work out how long each segment is."
         )
         case .ownPlayer: LessonNotes(
             ideas: [

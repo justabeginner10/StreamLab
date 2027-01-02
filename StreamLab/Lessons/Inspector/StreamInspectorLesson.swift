@@ -9,7 +9,7 @@ struct StreamInspectorLesson: View {
     @State private var results: [StreamResult] = []
 
     var body: some View {
-        LessonScreen(lesson: .inspector, inspecting: nil) {
+        LessonScreen(lesson: .inspector, inspecting: player.engine.player, hasOwnInspector: true) {
             ProtectedPlayerView(player: player)
         } controls: {
             TransportControls(engine: player.engine)

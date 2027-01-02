@@ -18,6 +18,8 @@ Lesson 16 plays any of the streams and compares them. It uses the **Stream Inspe
 - **Log:** which segment is on screen, quality switches, downloads, DRM steps and errors. You can filter and share it.
 - **Stream:** quality levels, codecs, encryption, segment length, server and HTTP version.
 
+The page button next to it shows the stream's **manifest and playlist** as text: the list of quality levels, and the segments of the level playing now.
+
 SwiftUI around AVFoundation, Swift 6, no third-party code.
 
 ## Run it

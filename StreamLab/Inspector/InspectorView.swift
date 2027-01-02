@@ -19,8 +19,6 @@ struct InspectorSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
     }
 }
 
